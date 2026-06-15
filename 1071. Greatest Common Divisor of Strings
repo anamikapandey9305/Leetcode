@@ -1,0 +1,30 @@
+// In this question we have to find the gcd , we have two strings.
+// Find the largest string x that can be repeated one or more times
+// to form both str1 and str2.
+
+
+class Solution {
+    public String gcdOfStrings(String str1, String str2) {
+
+
+     // Check if both strings are formed by the same repeating pattern
+
+        if (!(str1 + str2).equals(str2 + str1)) { // checking the pattern of both strings, as if they are same or not
+            return "";
+        }
+
+        int gcdLength = gcd(str1.length(), str2.length()); // // Find GCD of the lengths of both strings
+
+        return str1.substring(0, gcdLength); // Return the common repeating pattern
+    }
+    // // Euclidean Algorithm to find GCD
+
+    private int gcd(int a, int b) {
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+}
