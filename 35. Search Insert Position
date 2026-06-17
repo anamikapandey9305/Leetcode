@@ -1,0 +1,28 @@
+// The question is asking:
+
+//You have a sorted array and a target number.
+
+//If the target already exists in the array, return its index.
+//If the target does not exist, return the index where it should be inserted so that the array remains sorted.
+
+class Solution {
+    public int searchInsert(int[] nums, int target) {
+        int low= 0;
+        int high = nums.length-1;
+        while(low<=high){
+            int mid =(high +low)/2; //finding middle element
+            if(nums[mid]==target){ // if equals to target return mid
+                return mid;
+
+            }else if(nums[mid]<target){
+                low = mid+1;
+            }else{
+                high = mid-1;
+            }
+
+        }
+        return low; // insertion position
+        
+        
+    }
+}
