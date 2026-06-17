@@ -1,0 +1,31 @@
+//Given two strings s and t, return true if s is a subsequence of t, or false otherwise.
+
+//You are given two strings s and t.
+
+//Your task is to determine whether s is a subsequence of t.
+
+//A subsequence is formed by deleting zero or more characters from a string without changing the relative order of the remaining characters.
+
+
+
+class Solution {
+
+    public boolean isSubsequence(String s, String t) {
+
+        int i = 0; // Pointer for string s (tracks matched characters)
+
+        // Traverse string t while there are still characters left to match in s
+        for (int j = 0; j < t.length() && i < s.length(); j++) {
+
+            // If the current characters of s and t match
+            if (s.charAt(i) == t.charAt(j)) {
+
+                // Move to the next character in s
+                i++;
+            }
+        }
+
+        // Return true if all characters of s were matched
+        return i == s.length();
+    }
+}
